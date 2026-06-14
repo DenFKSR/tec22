@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: tec22-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tec22_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          fetch_size: 1000
+  servlet:
+    multipart:
+      max-file-size: 50MB
+
+server:
+  port: 8081
+
+logging:
+  level:
+    org.springframework.transaction: TRACE
+    org.hibernate.SQL: DEBUG
+
+app:
+  file-storage:
+    upload-dir: ${user.home}/tec22-uploads # ???? ??????? ???, ?? ????? ????? ????????
