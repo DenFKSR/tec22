@@ -23,8 +23,8 @@ public class FileReaderServiceImpl implements FileReaderService {
     private Path uploadPath;
 
     @PostConstruct
-    public void init(){
-        this.uploadPath=Path.of(uploadDir);
+    public void init() {
+        this.uploadPath = Path.of(uploadDir);
         try {
             Files.createDirectories(uploadPath);
             log.info("Папка создана милорд: {}", this.uploadPath.toAbsolutePath());
@@ -36,26 +36,25 @@ public class FileReaderServiceImpl implements FileReaderService {
 
 
     }
+
     @Override
-    public void addFile(String[] fileNames) {
-
-        for(String s:fileNames){
-           //Path fullPath = Path.of(uploadDir, s);
-            if (Files.exists(Path.of(uploadDir, s))){
-
-            }
+    public void addFile(String fileName) {
+        if (Files.exists(Path.of(uploadDir, fileName))) {
+            Path fullpath = Path.of(uploadDir, fileName);
+            //ЧТО ДЕЛАТЬ?????
+            //fullpath
 
         }
 
+
     }
 
-    public void parseFile(Path fullPath){
+    public void parseFile(Path fullPath) {
 
         // ReadListener<T>
 
 
     }
-
 
 
 }

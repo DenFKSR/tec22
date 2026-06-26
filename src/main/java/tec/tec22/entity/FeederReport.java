@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @Entity
 @Getter
 @Setter
-@Table(name = "month_feeder_report")
+@Table(name = "feeder_report")
 @FieldDefaults(level = AccessLevel.PRIVATE)
 public class FeederReport {
     @Id
@@ -28,19 +28,29 @@ public class FeederReport {
     String nameFeeder;
 
     @Column(name="num_feeder")
-    Integer numFeeder;
+    Double numFeeder;
 
     @Column(name="koeff")
-    Integer koeff;
+    Double koeff;
 
     @Column(name="type_metric")
     String typeMetric;
 
-    @Column(name="result")
-    Integer result;
+    @Column(name="pok_feeder_a_plus_begin")
+    Double pokFeederAPlusBegin;
 
-    @Column(name="pok_feeder")
-    Integer pokFeeder;
+    @Column(name="pok_feeder_a_plus_end")
+    Double pokFeederAPlusEnd;
 
+    @Column(name="raschod_a_plus")
+    Double raschodAPlus;
 
+    @Column(name="pok_feeder_a_min_begin")
+    Double pokFeederAMinBegin;
+
+    @Column(name="pok_feeder_a_min_end")
+    Double pokFeederAMinEnd;
+
+    @Column(name="raschod_a_minus")
+    Double raschodAMinus;
 }
